@@ -1,0 +1,535 @@
+1
+00:00:00,000 --> 00:00:08,000
+蕭邦《船歌》Op. 60 · 尾聲：識譜 → 結構 → 逐段講解（虛擬手示範指法）→ 分手練習 → 背譜 → 完整演奏
+Chopin, Barcarolle Op. 60 — the coda, mm. 84–116: Reading → structure → walkthrough with virtual hands showing the fingering → hands separate → memory → performance
+
+2
+00:00:08,000 --> 00:00:16,500
+識譜 1 / 8：調號：F♯ 大調，6 個升記號（F C G D A E）。E♯ 彈 F 鍵，B♯ 彈 C 鍵。B 是本位音（沒有升）。
+Reading the score: Key: F♯ major, six sharps (F C G D A E). E♯ is the F key, B♯ is the C key. B stays natural.
+
+3
+00:00:16,500 --> 00:00:25,000
+識譜 2 / 8：重升記號 𝄪：F𝄪 = G 鍵、G𝄪 = A 鍵、C𝄪 = D 鍵、D𝄪 = E 鍵。出現在 m.84、86、90、94、95、97、98、100、106、110。
+Reading the score: Double sharps 𝄪: F𝄪 = G key, G𝄪 = A key, C𝄪 = D key, D𝄪 = E key. They appear in mm.84, 86, 90, 94, 95, 97, 98, 100, 106, 110.
+
+4
+00:00:25,000 --> 00:00:33,500
+識譜 3 / 8：12/8 拍：每小節 4 個附點四分音符拍，每拍 3 個八分音符。數「1-la-li 2-la-li 3-la-li 4-la-li」。
+Reading the score: 12/8: four dotted-quarter beats, three eighths each. Count '1-la-li 2-la-li 3-la-li 4-la-li'.
+
+5
+00:00:33,500 --> 00:00:42,000
+識譜 4 / 8：臨時記號維持到小節線為止，只管同一個八度；Chopin 常加提醒記號（例如 m.92 的 E♯）。
+Reading the score: Accidentals last to the barline and apply to that octave; Chopin often adds courtesy signs (e.g. the E♯ in m.92).
+
+6
+00:00:42,000 --> 00:00:50,500
+識譜 5 / 8：左手譜號變化：m.96、98（第 2 拍高音譜號）、m.102（第 4 拍）、m.110（第 3 拍）、m.114（第 3 拍）、m.115（開頭高音譜號，跑句前換回低音譜號）。
+Reading the score: LH clef changes: mm.96, 98 (treble on beat 2), m.102 (beat 4), m.110 (beat 3), m.114 (beat 3), m.115 (starts in treble, back to bass for the run).
+
+7
+00:00:50,500 --> 00:00:59,000
+識譜 6 / 8：8va：m.110 華彩頂端、m.114 後半、m.115 開頭（括號版）。看到 8va 就整個手往上移八度，指法不變。
+Reading the score: 8va: the top of the m.110 cadenza, the second half of m.114, the start of m.115 (bracketed). Shift the whole hand up an octave; fingering stays the same.
+
+8
+00:00:59,000 --> 00:01:07,500
+識譜 7 / 8：小音符（m.110、m.115）是華彩：時間自由，但要和左手的拍點對齊。本教材把它們依譜上位置換算成時間。
+Reading the score: Small notes (mm.110, 115) are cadenzas: free in time but anchored to the LH beats. This lesson times them from their position on the page.
+
+9
+00:01:07,500 --> 00:01:16,000
+識譜 8 / 8：右手兩聲部（m.85、87、91、103–109）：符桿向上 = 旋律，向下 = 內聲部。先只彈上聲部唱熟，再加內聲部。
+Reading the score: RH in two voices (mm.85, 87, 91, 103–109): stems up = melody, stems down = inner voice. Learn the top line alone first, then add the inner voice.
+
+10
+00:01:16,000 --> 00:01:31,000
+結構地圖：色條寬度＝演奏時間。每段先記一句話，再記細節。
+Structure map: 13 sections: Band width = playing time. Learn one sentence per section before the details.
+
+11
+00:01:31,000 --> 00:01:36,500
+A · Tempo primo：主題最後一次完整再現：f。右手以三度、三音和弦唱出主題，左手在 F♯ 持續低音上琶音。m.85、m.88 的 E♮（V7/IV）兩度把和聲帶向 B 大調（IV）；m.89 的 B♯ 成為 G♯7（V/V），直接推向 m.90 的 C♯7。
+m.84–89 · Tempo primo: the theme's last full statement: f. The RH sings the theme in thirds and triads over an LH arpeggio on the F♯ pedal. E♮ in mm.85 and 88 (V7/IV) twice turns toward B major (IV); B♯ in m.89 makes G♯7 (V/V), driving into the C♯7 of m.90.
+
+12
+00:01:37,500 --> 00:01:44,338
+m.84  Tempo primo，f：主題在 F♯ 大調最後一次完整出現。右手 A♯/C♯ 三度雙顫音，左手每拍從低音 F♯ 往上的琶音，形成主音持續低音。第 3 拍 G𝄪–B♯ 是半音下方鄰音。
+Tempo primo, f: the theme's last full statement in F♯. The RH trills in thirds (A♯/C♯) over an LH arpeggio rising from the low F♯, a tonic pedal. On beat 3, G𝄪–B♯ is a chromatic lower neighbour.
+
+13
+00:01:44,338 --> 00:01:51,175
+m.85  右手三度 D♯/F♯ → F♯/A♯ → B/D♯ → A♯/C♯ 延續主題。第 4 拍內聲部的 E♮（重音）把 F♯ 變成 F♯7，指向 m.86 的 B 大調（IV）。
+RH thirds D♯/F♯ → F♯/A♯ → B/D♯ → A♯/C♯ continue the theme. On beat 4 the accented inner E♮ turns F♯ into F♯7, pointing to B major (IV) in m.86.
+
+14
+00:01:51,175 --> 00:01:58,013
+m.86  落到 B 大調（IV）：開頭琶音和弦 D♯–B–F♯ 是 B/F♯；第 2 拍左手低音 B–C♯–D♯ 往上爬。第 3 拍 E♯–C𝄪–E♯ 是旋律三音和弦的下方鄰音。
+Arrival on B major (IV): the rolled D♯–B–F♯ is B/F♯; on beat 2 the LH bass climbs B–C♯–D♯. On beat 3, E♯–C𝄪–E♯ is a lower-neighbour chord to the melody.
+
+15
+00:01:58,013 --> 00:02:04,850
+m.87  右手「八度＋中間音」的和弦沿 D♯–C♯–F♯ | B–B–A♯ | G♯–F♯–D♯ 下行；左手低音 F♯ → B–C♯–D♯ → F♯–C♯–E♯ → F♯–G♯–A♯–C♯。第 4 拍回到 I，內聲部 C♯4 → D♯4 引入 m.88。
+RH octave-triads fall D♯–C♯–F♯ | B–B–A♯ | G♯–F♯–D♯ while the LH bass moves F♯ → B–C♯–D♯ → F♯–C♯–E♯ → F♯–G♯–A♯–C♯. Beat 4 returns to I; the inner C♯4 → D♯4 leads into m.88.
+
+16
+00:02:04,850 --> 00:02:11,688
+m.88  又一次 E♮：F♯–A♯–E♮–G♯ 是 F♯9（V9/IV），第 4 拍落到 B 大調（IV）。與 m.86 平行，但更強。
+E♮ again: F♯–A♯–E♮–G♯ is F♯9 (V9/IV), landing on B major (IV) on beat 4. Parallel to m.86, but stronger.
+
+17
+00:02:11,688 --> 00:02:18,526
+m.89  B♯ 進來：G♯–B♯–D♯–F♯ 是 G♯7（V7/V），整小節都在屬的屬上，最後一拍到 C♯（V），直接帶出 m.90 的 C♯7。
+B♯ enters: G♯–B♯–D♯–F♯ is G♯7 (V7/V). The whole bar sits on the dominant of the dominant and reaches C♯ (V) on the last beat, leading straight into C♯7 in m.90.
+
+18
+00:02:19,926 --> 00:02:25,426
+B · 高潮前的終止：繞道 G♯ 小調：C♯7 本該回 F♯，Chopin 卻用德式增六轉向 ii（G♯ 小調），再以 V7/V 與 C♯ 持續低音上的和弦堆疊漸強，延長記號後才真正落到 V7。
+m.90–92 · Cadential climax: a detour through G♯ minor: C♯7 should resolve to F♯, but a German sixth swerves to ii (G♯ minor); V7/V and a chordal build-up over a C♯ pedal crescendo to a fermata on V7.
+
+19
+00:02:26,426 --> 00:02:33,263
+m.90  第 1 拍 C♯7 是 F♯ 大調的屬七；第 2 拍 E7/D（D♮ = C𝄪）是 G♯ 小調的德式增六，帶出 G♯m/D♯ 終止四六與 D♯7。
+Beat 1 is V7 of F♯. Beat 2, E7 over D♮ (= C𝄪), is the German sixth of G♯ minor, leading to G♯m/D♯ (cadential 6/4) and D♯7.
+
+20
+00:02:33,263 --> 00:02:40,101
+m.91  G♯m 上有 C♯→B 的 4–3 掛留；第 2 拍同樣手法往下一級（B→A♯）。第 4 拍 G♯7/B♯ 是 V7/V，帶顫音推向 C♯。
+G♯m carries a 4–3 suspension C♯→B; beat 2 repeats it one step lower (B→A♯). Beat 4, G♯7/B♯, is V7/V with a trill pushing toward C♯.
+
+21
+00:02:40,101 --> 00:02:48,453
+m.92  C♯ 低音上，右手和弦每個八分音符往上加一個音，從 C♯–F♯–G♯ 長到五、六個音的 G♯m7（ii7），最後在延長記號後落到 C♯7（V7）。
+Over a C♯ bass the RH chord grows by one step every eighth, from C♯–F♯–G♯ to the five-note G♯m7 (ii7); after the fermata it lands on C♯7.
+
+22
+00:02:49,853 --> 00:02:55,353
+C · più mosso：主題以八度和弦 ff 凱旋：右手以「八度＋中間音」的三音和弦唱出主題，左手是寬廣的琶音。和聲骨架：I – V6/5 – I；V9 – I – V7/ii；ii – V7 – I；V – I – V7/vii。
+m.93–96 · più mosso: the theme in ff octave-chords: RH sings the theme in octaves filled with a middle note; LH spreads wide arpeggios. Skeleton: I–V6/5–I; V9–I–V7/ii; ii–V7–I; V–I–B♯7.
+
+23
+00:02:56,353 --> 00:03:02,308
+m.93  主題回到 F♯ 主和弦。第 2 拍 B♯–G𝄪–B♯ 是半音鄰和弦（像 G𝄪°），立刻解決到 C♯7/E♯（V6/5）。
+The theme returns on F♯. Beat 2's B♯–G𝄪–B♯ is a chromatic neighbour chord (like G𝄪°), resolving at once to C♯7/E♯ (V6/5).
+
+24
+00:03:02,308 --> 00:03:08,264
+m.94  C♯ 低音上右手 D♯–C♯–B 下行，D♯ 是九音。第 4 拍 C♯–F𝄪–C♯ 配左手 D♯7：V7/ii，引向下一小節的 G♯m。
+Over C♯ the RH descends D♯–C♯–B, D♯ being the ninth. Beat 4, C♯–F𝄪–C♯ over D♯7, is V7/ii pointing to G♯m.
+
+25
+00:03:08,263 --> 00:03:14,219
+m.95  G♯m 上 C♯ → B♯ → B♮ 半音下行（附點節奏），接著 C♯7 上 G𝄪 是經過音。
+Over G♯m the top line falls C♯ → B♯ → B♮ in a dotted rhythm; over C♯7, G𝄪 is a passing note.
+
+26
+00:03:14,219 --> 00:03:20,174
+m.96  前三拍同 m.94 回到 F♯，第 4 拍 B♯7（B♯–D𝄪–F𝄪–A♯）打開五度循環。
+Beats 1–3 echo m.94 back to F♯; beat 4, B♯7 (B♯–D𝄪–F𝄪–A♯), opens the circle of fifths.
+
+27
+00:03:21,574 --> 00:03:27,074
+D · 五度循環序進：B♯7 → E♯7 → A♯m → 法式增六 → G♯7 → C♯：每個和弦的根音都往下五度。記住「B♯ E♯ A♯ (A♮) G♯ C♯」這串低音，兩小節就背起來了。
+m.97–98 · Circle-of-fifths sequence: B♯7 → E♯7 → A♯m → French sixth → G♯7 → C♯: roots falling by fifths. Memorise the bass string B♯ E♯ A♯ (A♮) G♯ C♯ and the two bars are learnt.
+
+28
+00:03:28,074 --> 00:03:34,030
+m.97  E♯7 → A♯m 是 V–i；第 4 拍低音 A♮ 配 D♯–F𝄪–C♯ 是法式增六（相當於 C♯ 小調的 ♭6–1–2–♯4），往下半音解決到 G♯。
+E♯7 → A♯m is V–i; on beat 4 an A♮ bass under D♯–F𝄪–C♯ forms a French sixth that slides down a semitone to G♯.
+
+29
+00:03:34,029 --> 00:03:39,985
+m.98  G♯7 → C♯ 完成五度循環。右手上方 F𝄪–G♯ 連結持續，下方八度 C♯–B♯–C♯ 迴音。第 4 拍 D♯ 低音是往 m.99 的 E♯ 經過。
+G♯7 → C♯ completes the circle. On top the RH ties F𝄪–G♯ while octaves turn C♯–B♯–C♯ below. The D♯ bass on beat 4 passes toward E♯ in m.99.
+
+30
+00:03:41,385 --> 00:03:46,885
+E · più mosso 再現與半音下行：m.99–100 幾乎是 m.93–95 的變奏，但 m.99 結尾轉到 vi（D♯m）。m.101 右手 B–B♭–A♮–A♯ 半音下滑，和聲 G♯°/D → Gm/D → 德式增六 → I6/4。
+m.99–101 · più mosso returns; chromatic descent: mm.99–100 vary mm.93–95, but m.99 ends on vi (D♯m). In m.101 the RH slides B–B♭–A♮–A♯ over G♯°/D → Gm/D → German sixth → I6/4.
+
+31
+00:03:47,885 --> 00:03:53,840
+m.99  和 m.93 同形，但從 C♯7/E♯ 開始；最後一拍落在 D♯m（vi）：假終止的味道。
+Shaped like m.93 but starting on C♯7/E♯; the last beat lands on D♯m (vi), a deceptive turn.
+
+32
+00:03:53,840 --> 00:03:59,796
+m.100  G♯m7 → C♯7 是標準的 ii–V；但第 3 拍低音改成 E♮，F♯7/E 指向 IV，第 4 拍 A♮ 與 F𝄪 的半音和弦把耳朵帶到 m.101 的 D♯7。
+G♯m7 → C♯7 is a plain ii–V, but on beat 3 the bass becomes E♮ (F♯7/E, pointing to IV), and beat 4's A♮/F𝄪 chord steers the ear to D♯7 in m.101.
+
+33
+00:03:59,795 --> 00:04:06,059
+m.101  右手 B–B♭–A♮–A♯ 半音滑落。底下 D♮ 持續：G♯°/D → Gm/D → D–F♯–A–B♯（德式增六）→ F♯/C♯（終止四六）。最後 B♯ 低音是無根音的 G♯9。
+The RH slides B–B♭–A♮–A♯ over a D♮ bass: G♯°/D → Gm/D → D–F♯–A–B♯ (German sixth) → F♯/C♯ (cadential 6/4). The final B♯ bass is a rootless G♯9.
+
+34
+00:04:07,459 --> 00:04:12,959
+F · G♯ 上的長顫音與 ritenuto：ff 的 G♯4 長顫音是 V/V（G♯7）。接著 G♯13 → C♯11 → C♯13：屬和弦一層層加上延伸音，放慢後交棒給 Tempo primo。
+m.102 · The great trill on G♯, ritenuto: The ff trill on G♯4 sits on V/V (G♯7). Then G♯13 → C♯11 → C♯13: the dominant gains extensions while slowing into Tempo primo.
+
+35
+00:04:13,959 --> 00:04:22,198
+m.102  G♯4 的長顫音（ten., ff）撐起 V/V；G♯7 上加 E♯ 成 13 音。之後 C♯ 上：G♯m7 疊在 C♯ 上 = C♯11，再到 B–D♯–F♯–A♯ = C♯13，最後 C♯7。
+The ff trill on G♯4 holds V/V; E♯ over G♯7 adds the 13th. Then over C♯: G♯m7 stacked on C♯ = C♯11, B–D♯–F♯–A♯ = C♯13, and finally C♯7.
+
+36
+00:04:23,598 --> 00:04:29,098
+G · Coda 開始：主音持續低音：左手每兩拍一組的 F♯ 分解琶音一直不變（主音持續低音）。上方：m.103 I；m.104 加 E♮ 成 V7/IV；m.105 G♮/D♮ 帶來 Neapolitan（♭II6）與小調 iv。
+m.103–105 · Coda proper: tonic pedal: The LH F♯ arpeggio (tonic pedal) never changes. Above it: m.103 I; m.104 adds E♮ = V7/IV; m.105 G♮/D♮ bring the Neapolitan (♭II6) and minor iv.
+
+37
+00:04:30,098 --> 00:04:37,199
+m.103  Coda 正式開始。左手 F♯ 主音持續低音的分解和弦一直到 m.109。右手內聲部 B → B♯ → C♯ 是半音經過音。第 3–4 拍 C♯7 疊在 F♯ 上。
+The coda proper. The LH F♯ arpeggio (tonic pedal) runs to m.109. The RH inner voice B → B♯ → C♯ passes chromatically. Beats 3–4 put C♯7 over F♯.
+
+38
+00:04:37,199 --> 00:04:44,299
+m.104  E♮ 把 F♯ 變成 F♯7，即 IV 的屬七（V7/IV）；第 4 拍 B/F♯ 就是 IV（在主音持續低音上）。
+E♮ turns F♯ into F♯7, the dominant of IV (V7/IV); beat 4, B/F♯, is IV over the tonic pedal.
+
+39
+00:04:44,299 --> 00:04:51,400
+m.105  G♮–B–D♮ 是 F♯ 大調的 Neapolitan（♭II6）。第 3 拍 B 小調（iv）。結尾 G♮–B–E♯ 是義大利增六，指向 m.106 的 F♯。
+G♮–B–D♮ is the Neapolitan of F♯ (♭II6). Beat 3 is B minor (iv). The ending G♮–B–E♯ is an Italian sixth leading to F♯ in m.106.
+
+40
+00:04:52,800 --> 00:04:58,300
+H · 顫音鏈與 sempre f：右手顫音 F♯→G♯→A♮→A♯ 半音級進上升，每個都以兩個裝飾音收尾。m.107 G♯7（V/V）→ B♯°7 → C♯m／F♯m7：E♮、A♮ 是借自 F♯ 小調的暗色。
+m.106–107 · Trill chain and sempre f: RH trills climb F♯→G♯→A♮→A♯, each closing with two grace notes. m.107: G♯7 (V/V) → B♯°7 → C♯m / F♯m7; E♮ and A♮ are borrowed from F♯ minor.
+
+41
+00:04:59,438 --> 00:05:06,539
+m.106  右手顫音 F♯ → G♯ → A♮ → A♯ 半音級進上行（漸強），左手內聲部也上行：A♯ → B♯ → C𝄪 → C♯。
+RH trills rise F♯ → G♯ → A♮ → A♯ (crescendo) while the LH inner line rises A♯ → B♯ → C𝄪 → C♯.
+
+42
+00:05:06,539 --> 00:05:13,639
+m.107  sempre f。G♯–B♯–D♯ 是 V/V；第 3 拍 B♯°7（A♮）往 C♯m（E♮）；第 4 拍 A–C♯–E 在 F♯ 上 = F♯m7：借用 F♯ 小調。
+sempre f. G♯–B♯–D♯ is V/V; beat 3 moves B♯°7 (A♮) to C♯m (E♮); beat 4, A–C♯–E over F♯, is F♯m7, borrowed from F♯ minor.
+
+43
+00:05:15,039 --> 00:05:20,539
+I · 持續低音上的小調色彩：F♯7♭9（G♮）→ 以 B♭ 拼寫的減七 → F♯ 增三和弦（D♮）→ ♭II（G 大調）。m.109 再經 ♭VI 色彩落到義大利增六（G♮–B–E♯）。
+m.108–109 · Minor-mode colours over the pedal: F♯7♭9 (G♮) → a diminished seventh spelled with B♭ → augmented F♯ (D♮) → ♭II (G major). m.109 passes ♭VI colour into an Italian sixth (G♮–B–E♯).
+
+44
+00:05:21,539 --> 00:05:28,640
+m.108  G♮ 是 ♭9、E♮ 是 7：F♯7♭9。第 2 拍以 B♭ 拼寫減七和弦（C♯–E–G–B♭）。第 3 拍 D♮ 讓 F♯ 變增三和弦。第 4 拍 G–B–D 是 ♭II。
+G♮ is the ♭9 and E♮ the seventh: F♯7♭9. Beat 2 spells the diminished seventh with B♭ (C♯–E–G–B♭). Beat 3's D♮ makes F♯ augmented. Beat 4, G–B–D, is ♭II.
+
+45
+00:05:28,640 --> 00:05:36,029
+m.109  內聲部 D–E–E♯ 與 E♯–E–D♯ 的半音蜿蜒；第 3–4 拍下行六度 G–F♯–E♯ 配 B 落到義大利增六，進入 m.110 的華彩。
+Inner voices wind chromatically (D–E–E♯, E♯–E–D♯); beats 3–4 descend in sixths G–F♯–E♯ over B into the Italian sixth that opens the cadenza.
+
+46
+00:05:37,429 --> 00:05:42,929
+J · 華彩跑句：E♯ fz 之後的大弧線：47 個小音符：上行用「E–D–E–F𝄪–E♯」「A♯–C–B–C♯」兩個迴音型逐八度攀升到 E7，再用 E♯–D–B–G（B 小調的德式增六）逐八度下行。左手：F♯–D♮–G♮，再到 G–E♯、D–E♯–B。
+m.110 · Cadenza: the great arc after the fz E♯: 47 small notes: up through two turn-figures (E–D–E–F𝄪–E♯, A♯–C–B–C♯) octave by octave to E7, then down by E♯–D–B–G (German sixth of B minor) each octave. LH: F♯–D♮–G♮, then G–E♯ and D–E♯–B.
+
+47
+00:05:43,929 --> 00:05:54,852
+m.110  fz 的 E♯4 之後是 pp 的大弧線。上行用兩個迴音型（E–D–E–F𝄪–E♯ 與 A♯–C–B–C♯）逐八度爬升；頂端後以 E♯–D–B–G（B 小調的德式增六）逐八度下降，回到 G3，再解決到 m.111 的 F♯。
+After the fz E♯4 comes a pp arc. Two turn figures (E–D–E–F𝄪–E♯ and A♯–C–B–C♯) climb octave by octave; from the top, E♯–D–B–G (German sixth of B minor) falls each octave to G3, resolving to F♯ in m.111.
+
+48
+00:05:56,252 --> 00:06:01,752
+K · calando：屬九和弦與次中音旋律：右手 16 分音符雙音就是 C♯9（B、G♯、E♯、D♯、C♯）分解，然後落回 F♯。m.112 左手出現 B–G♯–F♯–E♯ 的次中音旋律，與右手交錯。
+m.111–112 · calando: dominant ninths and a tenor line: RH 16th double-notes outline C♯9 (B, G♯, E♯, D♯, C♯) and fall back to F♯. In m.112 the LH adds a tenor line B–G♯–F♯–E♯ woven against the RH.
+
+49
+00:06:02,752 --> 00:06:10,784
+m.111  右手 16 分音符雙音 B/G♯、G♯/E♯、F♯/D♯、C♯ 正是 C♯9 的音，接著 F♯ 主和弦。左手 C♯4 帶 B♯–D♯ 迴音裝飾。
+The RH 16th double-notes B/G♯, G♯/E♯, F♯/D♯, C♯ are the tones of C♯9, followed by the F♯ chord. The LH C♯4 carries a B♯–D♯ turn.
+
+50
+00:06:10,784 --> 00:06:19,372
+m.112  和 m.111 同樣的 C♯9 → F♯，但右手音域降低，左手接手次中音旋律 B–G♯–F♯–E♯。
+The same C♯9 → F♯ as m.111 but lower; the LH now carries a tenor line B–G♯–F♯–E♯.
+
+51
+00:06:20,772 --> 00:06:26,272
+L · leggiero：32 分音符的輕盈跑動：m.113 剛好 34 個 32 分音符；m.114 48 個，後半是 m.113 音型高八度重現。和聲是變格（plagal）：I – IV6 – I – ii6/5 – I。
+m.113–114 · leggiero: 32nd-note filigree: m.113 has exactly 34 thirty-seconds, m.114 has 48; its second half repeats m.113's figure an octave higher. Harmony is plagal: I – IV6 – I – ii6/5 – I.
+
+52
+00:06:27,272 --> 00:06:35,299
+m.113  pp leggiero。左手和弦 F♯ – B/D♯ – F♯ – G♯m7/B – F♯ – B/D♯：大量下屬（IV、ii）色彩，像變格終止的「阿們」。
+pp leggiero. LH chords F♯ – B/D♯ – F♯ – G♯m7/B – F♯ – B/D♯: rich subdominant colour (IV, ii), like a plagal 'Amen'.
+
+53
+00:06:35,299 --> 00:06:43,325
+m.114  前半從 A♯5 下降再上升；後半（8va）就是 m.113 的音型高八度。左手 I – V – I6 – ii6/5 – V7，準備最後的終止。
+The first half falls from A♯5 and rises again; the second half (8va) is m.113's figure an octave higher. LH: I – V – I6 – ii6/5 – V7, preparing the final cadence.
+
+54
+00:06:44,725 --> 00:06:50,225
+M · 最後的下行與 ff 終止：從 B♯6 經 C♯7、F♯7 落下，以 F♯ 大調音階一路降到 G♯1（後 19 音由左手接手），漸強到 ff 的 V–I、V–I。
+m.115–116 · Final descent and ff cadence: From B♯6 via C♯7 and F♯7 the run falls through the F♯-major scale to G♯1 (LH takes the last 19 notes), crescendo into ff V–I, V–I.
+
+55
+00:06:51,225 --> 00:06:59,092
+m.115  從 B♯6（導音）→ C♯7 → F♯7 開始，以 F♯ 大調音階加迴音型 F♯–A♯–F♯–E♯–D♯ 一路下行四個八度。
+Starting B♯6 (leading tone) → C♯7 → F♯7, the run descends four octaves through the F♯ major scale with the turn F♯–A♯–F♯–E♯–D♯.
+
+56
+00:06:59,092 --> 00:07:07,776
+m.116  ff 的 V–I（C♯ → F♯）兩次，結束全曲。
+Two ff V–I cadences (C♯ → F♯) end the piece.
+
+57
+00:07:09,176 --> 00:07:15,176
+難點練習 m.84 · 右手 RH：三度顫音用 1-3 與 2-4（A♯-C♯ ↔ B-D♯）交替，先慢練 8 個音一組再加速。左手「八度-八度-八度」的琶音模型一直延續到 m.89，用手腕畫弧，不要逐音下壓。
+Practice spot m.84 · 55% tempo: Trill the thirds with 1-3 alternating with 2-4 (A♯-C♯ ↔ B-D♯): practise slowly in groups of eight, then speed up. The LH octave arpeggio model runs to m.89: draw an arc with the wrist rather than pressing every note.
+
+58
+00:07:16,176 --> 00:07:24,256
+m.84  三度顫音用 1-3 與 2-4（A♯-C♯ ↔ B-D♯）交替，先慢練 8 個音一組再加速。左手「八度-八度-八度」的琶音模型一直延續到 m.89，用手腕畫弧，不要逐音下壓。
+Trill the thirds with 1-3 alternating with 2-4 (A♯-C♯ ↔ B-D♯): practise slowly in groups of eight, then speed up. The LH octave arpeggio model runs to m.89: draw an arc with the wrist rather than pressing every note.
+
+59
+00:07:25,656 --> 00:07:31,656
+難點練習 m.101 · 右手 RH：第 2 拍是整段最需要慢練的地方：右手八度半音下行用 5-4-5 或 4-4-5 的上方指法保持連貫。
+Practice spot m.101 · 55% tempo: Beat 2 needs the most slow practice: keep the descending RH octaves connected with 5-4-5 or 4-4-5 on top.
+
+60
+00:07:32,656 --> 00:07:40,059
+m.101  第 2 拍是整段最需要慢練的地方：右手八度半音下行用 5-4-5 或 4-4-5 的上方指法保持連貫。
+Beat 2 needs the most slow practice: keep the descending RH octaves connected with 5-4-5 or 4-4-5 on top.
+
+61
+00:07:41,459 --> 00:07:47,459
+難點練習 m.110 · 雙手 Both：把上行分成 5 音一組的迴音（E-D-E-F𝄪-E♯ / A♯-C-B-C♯）；下行每組 4 音（E♯-D-B-G）用 4-3-2-1 指法重複換八度。
+Practice spot m.110 · 60% tempo: Group the ascent into turn figures (E-D-E-F𝄪-E♯ / A♯-C-B-C♯); the descent repeats four-note groups (E♯-D-B-G) with 4-3-2-1 shifting by octaves.
+
+62
+00:07:48,459 --> 00:08:00,292
+m.110  把上行分成 5 音一組的迴音（E-D-E-F𝄪-E♯ / A♯-C-B-C♯）；下行每組 4 音（E♯-D-B-G）用 4-3-2-1 指法重複換八度。
+Group the ascent into turn figures (E-D-E-F𝄪-E♯ / A♯-C-B-C♯); the descent repeats four-note groups (E♯-D-B-G) with 4-3-2-1 shifting by octaves.
+
+63
+00:08:01,692 --> 00:08:07,692
+難點練習 m.113–114 · 右手 RH：手指貼鍵、手腕水平移動，不要每個音都下壓。印出的 1–4 是在 G♯ 與 C♯ 位置翻轉拇指。
+Practice spot m.113–114 · 60% tempo: Fingers close to the keys, wrist gliding sideways; do not press every note. The printed 1–4 marks the thumb crossings.
+
+64
+00:08:08,692 --> 00:08:17,388
+m.113  手指貼鍵、手腕水平移動，不要每個音都下壓。印出的 1–4 是在 G♯ 與 C♯ 位置翻轉拇指。
+Fingers close to the keys, wrist gliding sideways; do not press every note. The printed 1–4 marks the thumb crossings.
+
+65
+00:08:17,388 --> 00:08:26,083
+m.114  48 個 32 分音符：每 4 個一組數拍（每八分音符一組），確保左手和弦準時落下。
+48 thirty-seconds: count in groups of four (one group per eighth) so LH chords land on time.
+
+66
+00:08:27,483 --> 00:08:33,483
+難點練習 m.115 · 雙手交接 Hand-over：右手指法從 2 開始（譜上標示）。交接點在 C♯4 → B3：右手最後一音和左手第一音要像同一隻手。cresc. 一直到 m.116。
+Practice spot m.115 · 50% tempo: The RH starts with finger 2 as printed. The hand-over is C♯4 → B3: make the last RH note and first LH note sound like one hand. Crescendo into m.116.
+
+67
+00:08:34,483 --> 00:08:44,710
+m.115  右手指法從 2 開始（譜上標示）。交接點在 C♯4 → B3：右手最後一音和左手第一音要像同一隻手。cresc. 一直到 m.116。
+The RH starts with finger 2 as printed. The hand-over is C♯4 → B3: make the last RH note and first LH note sound like one hand. Crescendo into m.116.
+
+68
+00:08:46,110 --> 00:09:00,110
+七步背譜法
+Seven steps to memorise
+
+69
+00:09:00,110 --> 00:09:06,110
+低音骨架：m.96–98 五度循環：只看左手：B♯ → E♯ → A♯ → A♮ → G♯ → C♯。邊彈邊說出和弦名。
+Bass skeleton: the circle of fifths, mm.96–98: LH only: B♯ → E♯ → A♯ → A♮ → G♯ → C♯. Say the chord names as you play.
+
+70
+00:09:07,110 --> 00:09:11,949
+m.96  B♯7 = 「C7 的鍵」。把它當成 C 大調屬七的手型來記。
+B♯7 sits on the keys of C7; memorise it as that familiar hand shape.
+
+71
+00:09:11,949 --> 00:09:16,788
+m.97  低音：E♯ – E♯ – A♯ – A♮。
+Bass: E♯ – E♯ – A♯ – A♮.
+
+72
+00:09:16,787 --> 00:09:21,626
+m.98  整段 m.96 第 4 拍到 m.98：B♯7 E♯7 A♯m (A♮) G♯7 C♯，一口氣唸出來。
+From m.96 beat 4 to m.98, recite: B♯7 E♯7 A♯m (A♮) G♯7 C♯.
+
+73
+00:09:23,026 --> 00:09:28,026
+完整演奏：mm. 84–116 · 100%
+Full performance at tempo: Watch the cursor, the harmony row and the falling notes together.
+
+74
+00:09:28,826 --> 00:09:33,271
+m.84  Tempo primo：主題最後一次完整再現
+Tempo primo: the theme's last full statement
+
+75
+00:09:33,271 --> 00:09:37,715
+m.85  Tempo primo：主題最後一次完整再現
+Tempo primo: the theme's last full statement
+
+76
+00:09:37,715 --> 00:09:42,159
+m.86  Tempo primo：主題最後一次完整再現
+Tempo primo: the theme's last full statement
+
+77
+00:09:42,159 --> 00:09:46,604
+m.87  Tempo primo：主題最後一次完整再現
+Tempo primo: the theme's last full statement
+
+78
+00:09:46,604 --> 00:09:51,048
+m.88  Tempo primo：主題最後一次完整再現
+Tempo primo: the theme's last full statement
+
+79
+00:09:51,048 --> 00:09:55,493
+m.89  Tempo primo：主題最後一次完整再現
+Tempo primo: the theme's last full statement
+
+80
+00:09:55,493 --> 00:09:59,937
+m.90  高潮前的終止：繞道 G♯ 小調
+Cadential climax: a detour through G♯ minor
+
+81
+00:09:59,937 --> 00:10:04,382
+m.91  高潮前的終止：繞道 G♯ 小調
+Cadential climax: a detour through G♯ minor
+
+82
+00:10:04,382 --> 00:10:09,811
+m.92  高潮前的終止：繞道 G♯ 小調
+Cadential climax: a detour through G♯ minor
+
+83
+00:10:09,811 --> 00:10:13,682
+m.93  più mosso：主題以八度和弦 ff 凱旋
+più mosso: the theme in ff octave-chords
+
+84
+00:10:13,682 --> 00:10:17,553
+m.94  più mosso：主題以八度和弦 ff 凱旋
+più mosso: the theme in ff octave-chords
+
+85
+00:10:17,552 --> 00:10:21,423
+m.95  più mosso：主題以八度和弦 ff 凱旋
+più mosso: the theme in ff octave-chords
+
+86
+00:10:21,423 --> 00:10:25,294
+m.96  più mosso：主題以八度和弦 ff 凱旋
+più mosso: the theme in ff octave-chords
+
+87
+00:10:25,294 --> 00:10:29,165
+m.97  五度循環序進
+Circle-of-fifths sequence
+
+88
+00:10:29,165 --> 00:10:33,036
+m.98  五度循環序進
+Circle-of-fifths sequence
+
+89
+00:10:33,036 --> 00:10:36,907
+m.99  più mosso 再現與半音下行
+più mosso returns; chromatic descent
+
+90
+00:10:36,907 --> 00:10:40,778
+m.100  più mosso 再現與半音下行
+più mosso returns; chromatic descent
+
+91
+00:10:40,778 --> 00:10:44,850
+m.101  più mosso 再現與半音下行
+più mosso returns; chromatic descent
+
+92
+00:10:44,850 --> 00:10:50,205
+m.102  G♯ 上的長顫音與 ritenuto
+The great trill on G♯, ritenuto
+
+93
+00:10:50,205 --> 00:10:54,820
+m.103  Coda 開始：主音持續低音
+Coda proper: tonic pedal
+
+94
+00:10:54,820 --> 00:10:59,436
+m.104  Coda 開始：主音持續低音
+Coda proper: tonic pedal
+
+95
+00:10:59,436 --> 00:11:04,051
+m.105  Coda 開始：主音持續低音
+Coda proper: tonic pedal
+
+96
+00:11:04,051 --> 00:11:08,667
+m.106  顫音鏈與 sempre f
+Trill chain and sempre f
+
+97
+00:11:08,667 --> 00:11:13,282
+m.107  顫音鏈與 sempre f
+Trill chain and sempre f
+
+98
+00:11:13,282 --> 00:11:17,897
+m.108  持續低音上的小調色彩
+Minor-mode colours over the pedal
+
+99
+00:11:17,897 --> 00:11:22,700
+m.109  持續低音上的小調色彩
+Minor-mode colours over the pedal
+
+100
+00:11:22,700 --> 00:11:29,800
+m.110  華彩跑句：E♯ fz 之後的大弧線
+Cadenza: the great arc after the fz E♯
+
+101
+00:11:29,800 --> 00:11:35,021
+m.111  calando：屬九和弦與次中音旋律
+calando: dominant ninths and a tenor line
+
+102
+00:11:35,021 --> 00:11:40,603
+m.112  calando：屬九和弦與次中音旋律
+calando: dominant ninths and a tenor line
+
+103
+00:11:40,603 --> 00:11:45,820
+m.113  leggiero：32 分音符的輕盈跑動
+leggiero: 32nd-note filigree
+
+104
+00:11:45,820 --> 00:11:51,038
+m.114  leggiero：32 分音符的輕盈跑動
+leggiero: 32nd-note filigree
+
+105
+00:11:51,038 --> 00:11:56,151
+m.115  最後的下行與 ff 終止
+Final descent and ff cadence
+
+106
+00:11:56,151 --> 00:12:01,795
+m.116  最後的下行與 ff 終止
+Final descent and ff cadence
+
+107
+00:12:04,795 --> 00:12:10,795
+練習建議：打開互動頁面：虛擬手與落下的音符都標有指法；左右手可分開彈奏／靜音／隱藏，循環小節或段落，速度 25–120%。
+How to practise with the interactive page: Open the interactive page: virtual hands and falling notes show the fingering; play, mute or hide each hand, loop a bar or section, tempo 25–120%.
+

@@ -15,6 +15,7 @@ The public landing page is https://azusalina.github.io/someProducts/.
 | `d-hku/` | `/someProducts/hku/` |
 | `d-ict-notes/` | `/someProducts/ict-notes/` |
 | `d-count-month/` | `/someProducts/count-month/` |
+| `d-Barcarolle/` | `/someProducts/Barcarolle/` |
 
 `node scripts/build-pages.mjs` runs the existing checks and produces `.pages-dist/` using explicit runtime file lists. Little Algebra includes its reference PDFs and downloadable examples. Development servers, tests, node_modules, and the monitor/mediator tools are not included in the website artifact.
 
@@ -40,3 +41,8 @@ Barcarolle, a copyrighted edition) are removed from the packaged copy: their sco
 page images and menu entry stay local. HKU publishes its offline app and referenced research/PDF
 data; ICT notes publishes `learn/`. Original names are accepted until initial live
 publication is verified, then sources gain their requested `d-` prefixes.
+
+Barcarolle Coda Studio publishes the prebuilt `d-Barcarolle/site/` (one-file app with the
+virtual-hands renderer inlined, piano samples, 720p lesson video). It is built in a separate
+local project; the copyrighted edition's score images are left out of the public build and
+`tests/check_site.mjs` stops the deployment if score data or images appear in `site/`.

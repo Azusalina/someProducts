@@ -25,6 +25,7 @@ on:
       - 'd-ict-notes/**'
       - 'count-month/**'
       - 'd-count-month/**'
+      - 'd-Barcarolle/**'
       - 'scripts/check-additional-sites.mjs'
       - 'scripts/check-yupi-econ.mjs'
       - 'scripts/build-pages.mjs'

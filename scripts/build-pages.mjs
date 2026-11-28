@@ -16,7 +16,8 @@ const sites = {
   'balladeIV-liebe': ['web'],
   hku: ['index.html', 'app.js', 'model.js', 'style.css', 'data'],
   'ict-notes': ['learn'],
-  'count-month': ['index.html', 'style.css', 'app.mjs', 'model.mjs']
+  'count-month': ['index.html', 'style.css', 'app.mjs', 'model.mjs'],
+  Barcarolle: ['site']
 };
 
 function run(cwd, args) {
@@ -42,7 +43,9 @@ for (const [name, files] of Object.entries(sites)) {
   } else if (name === 'Visualize-graph') {
     for (const file of ['app.js', 'math.js', 'stats.js', 'complex.js', 'latex.js', 'editor.js', 'plot.js']) run(source, ['--check', file]);
     for (const file of ['math', 'stats', 'complex', 'latex', 'sum', 'intersections']) run(source, [`tests/${file}.test.cjs`]);
-  } else if (name === 'todos') {
+  } else if (name === 'Barcarolle') {
+    run(source, ['tests/check_site.mjs', path.join(source, 'site')]);
+} else if (name === 'todos') {
     run(source, ['tests/check_static.mjs']);
   } else if (name === 'gitpop') {
     run(source, ['--test', 'test/discovery.test.js']);
@@ -71,6 +74,7 @@ for (const [name, files] of Object.entries(sites)) {
   else if (name === 'yupi-econ') await cp(path.join(source, 'claude-product/study-site'), target, { recursive: true });
   else if (name === 'todos') await cp(path.join(source, 'product1'), target, { recursive: true });
   else if (name === 'gitpop') await cp(path.join(source, 'dist'), target, { recursive: true });
+  else if (name === 'Barcarolle') await cp(path.join(source, 'site'), target, { recursive: true });
   else for (const file of files) await cp(path.join(source, file), path.join(target, file), { recursive: true });
   console.log(`Packaged ${path.basename(source)} → /${name}/`);
 }

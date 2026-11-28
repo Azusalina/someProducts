@@ -48,6 +48,9 @@ local data; live mode was not started.
 - HKU workbench: source `hku` becomes `d-hku`, public `/someProducts/hku/`.
 - ICT Unit C notes: source `ict-notes` becomes `d-ict-notes`, runtime `learn/`,
   public `/someProducts/ict-notes/`.
+- Barcarolle Coda Studio: prebuilt `d-Barcarolle/site/` (built in a separate local
+  project), public `/someProducts/Barcarolle/`. Virtual hands show the fingering of
+  every note; the copyrighted edition's score images are left out of the public copy.
 
 The three source folders now use their prefixed names. The builder also accepts
 the former names for compatibility. Checks verify score data, audio/sheet assets, 12 HKU
