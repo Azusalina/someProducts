@@ -176,12 +176,15 @@ handle moves it; **Move up / Move down** changes document order. X/Y are offsets
 in millimetres. Images and tables have a **Resize** handle and width (%) / height
 (mm) controls; image corner resizing keeps the natural aspect ratio unless a
 height was explicitly set. **Start new page** controls which content begins the
-next page; **Keep with next** avoids separating adjacent content. Click **Done**,
-then **Page breaks** to check the actual PDF pages, or **Export PDF** directly.
-**Reset selected** clears selected styling/page adjustments; **Reset layout**
-restores all adjustments and order. These changes stay in the current page's
-server memory and do not rewrite Markdown. Editing the saved Markdown resets
-layout adjustments; updating a referenced SVG/image keeps them.
+next page; **Keep with next** avoids separating adjacent content. The left pane is editable and the right pane shows the actual
+PDF after each completed edit. Narrow windows stack the two panes. **Export PDF**
+downloads the result.
+
+Toolkit automatically saves layout adjustments to a local JSON file. Reopening
+the same Markdown path and content restores them, including after a restart.
+Use **Saved layouts** to see the storage directory, browse saved versions and
+delete a record. **Reset selected** clears the selection’s adjustments.
+**Reset layout** restores the original order and removes this version’s record.
 
 To put a persistent page boundary in your Markdown, place `<!-- pagebreak -->`
 (or `\newpage`) on its own line outside code. SVG can be a relative image

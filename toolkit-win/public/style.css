@@ -232,3 +232,19 @@ a{color:var(--emphasis)}
 .paper-sheet{position:relative}.pdf-page-link{position:absolute;display:block;background:transparent}.pdf-page-link:focus-visible{outline:2px solid #777;outline-offset:1px}
 
 #layout-fields input[type=checkbox]{accent-color:var(--emphasis)}
+
+.preview-area.layout-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto minmax(360px,1fr);gap:0 12px;height:max(80vh,640px)}
+.layout-split #layout-toolbar{grid-area:1 / 1;padding:0 0 12px}
+.layout-split #preview{grid-area:2 / 1;height:100%}
+.layout-split #markdown-pages{grid-area:1 / 2 / span 2;height:100%;min-width:0}
+#layout-memory-dialog{width:min(640px,calc(100% - 32px));max-height:85vh;overflow:auto;background:var(--dialog);color:var(--text);border:1px solid var(--dialog-border);padding:20px}
+#layout-memory-dialog::backdrop{background:#0009}
+#layout-memory-dialog h2{margin-top:0}
+#memory-list{padding:0;list-style:none}
+#memory-directory,#memory-list small{display:block;overflow-wrap:anywhere;font-size:12px;color:var(--muted)}
+#memory-list li{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 0;border-top:1px solid var(--separator)}
+#memory-list li div{flex:1 1 220px;min-width:0;overflow-wrap:anywhere}
+@media(max-width:700px){
+  .preview-area.layout-split{display:flex;flex-direction:column;height:auto;gap:8px}
+  .layout-split #preview,.layout-split #markdown-pages{height:50vh;min-height:240px}
+}

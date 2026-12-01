@@ -8,7 +8,7 @@ const svg='<svg width="240" height="80" viewBox="0 0 240 80"><defs><linearGradie
 const hostile='<svg width="40" height="30" xmlns="http://www.w3.org/2000/svg" onload="window.HACKED=true"><script>fetch("https://example.com/script")</script><image href="https://example.com/pixel.png"/><rect width="40" height="30" fill="#888"/></svg>';
 const source='# Layout\n\n[Jump to subtitle](#Subtitle)\n\nPARA-A\n\nPARA-B\n\n![Chart](drawing.svg)\n\n| A | B |\n|---|---|\n| One | Two |\n| Three | Four |\n\n~~~svg\n'+svg+'\n~~~\n\n'+svg+'\n\n'+hostile+'\n\n<div style="height:300px"></div>\n\n<!-- pagebreak -->\n\n## Subtitle\n\nDESTINATION-END\n';
 await writeFile(filename,source);await writeFile(path.join(folder,'drawing.svg'),svg);
-const app=await createToolkit({port:0,filename,interval:100});let browser;
+const app=await createToolkit({port:0,filename,interval:100,layoutDirectory:path.join(folder,"layouts")});let browser;
 try{
  browser=process.argv.includes('--firefox')?await firefox.launch({headless:true}):await chromium.launch({executablePath:await findChromium(),headless:true});
  const context=await browser.newContext({viewport:{width:1440,height:1100},acceptDownloads:true});
@@ -22,20 +22,24 @@ try{
  await frame.getByRole('link',{name:'Jump to subtitle'}).click();await page.waitForFunction(()=>document.querySelector('#preview').contentWindow.scrollY>0);
  await page.locator('#edit-layout').click();await frame.getByText('PARA-A',{exact:true}).click();await frame.getByRole('button',{name:'Drag selected content'}).waitFor();
  const saved=()=>page.waitForResponse(r=>r.url().endsWith('/api/layout')&&r.status()===200);
- async function field(id,value){const response=saved();await page.locator('#layout-'+id).fill(value);await page.locator('#layout-'+id).press('Tab');await response;await page.locator('#layout-status').filter({hasText:'Layout applied'}).waitFor();}
+ async function field(id,value){const response=saved();await page.locator('#layout-'+id).fill(value);await page.locator('#layout-'+id).press('Tab');await response;await page.locator('#layout-status').filter({hasText:'Layout saved'}).waitFor();}
  await field('x','10');await field('y','4');
  let pending=saved();const handle=frame.getByRole('button',{name:'Drag selected content'}),drag=await handle.boundingBox();assert.ok(drag);
  await page.mouse.move(drag.x+10,drag.y+8);await page.mouse.down();await page.mouse.move(drag.x+40,drag.y+16,{steps:5});await page.mouse.up();const positioned=await(await pending).json();
  const alpha=positioned.layoutBlocks.find(b=>b.label==='PARA-A').id;assert.ok(positioned.layout.blocks[alpha].x>10);assert.ok(positioned.layout.blocks[alpha].y>4);
- await page.locator('#layout-status').filter({hasText:'Layout applied'}).waitFor();
+ await page.locator('#layout-status').filter({hasText:'Layout saved'}).waitFor();
  await frame.getByAltText('Chart',{exact:true}).click();const before=await frame.getByAltText('Chart',{exact:true}).boundingBox();
  pending=saved();const resize=await frame.getByRole('button',{name:'Resize selected content'}).boundingBox();await page.mouse.move(resize.x+10,resize.y+8);await page.mouse.down();await page.mouse.move(resize.x+70,resize.y+10,{steps:5});await page.mouse.up();await pending;
- await page.locator('#layout-status').filter({hasText:'Layout applied'}).waitFor();assert.ok((await frame.getByAltText('Chart',{exact:true}).boundingBox()).width>before.width+20);
+ await page.locator('#layout-status').filter({hasText:'Layout saved'}).waitFor();assert.ok((await frame.getByAltText('Chart',{exact:true}).boundingBox()).width>before.width+20);
  await frame.locator('table').click();await field('width','50');await field('height','35');
- await frame.getByText('PARA-B',{exact:true}).click();pending=saved();await page.locator('#layout-up').click();await pending;await page.locator('#layout-status').filter({hasText:'Layout applied'}).waitFor();
+ await frame.getByText('PARA-B',{exact:true}).click();pending=saved();await page.locator('#layout-up').click();await pending;await page.locator('#layout-status').filter({hasText:'Layout saved'}).waitFor();
  assert.equal(await page.locator('#preview').evaluate(f=>f.contentDocument.body.innerText.indexOf('PARA-B')<f.contentDocument.body.innerText.indexOf('PARA-A')),true);
- pending=saved();await page.locator('#layout-down').click();await pending;await page.locator('#layout-status').filter({hasText:'Layout applied'}).waitFor();
- pending=saved();await page.locator('#layout-pageBefore').check();await pending;await page.locator('#layout-status').filter({hasText:'Layout applied'}).waitFor();
+ pending=saved();await page.locator('#layout-down').click();await pending;await page.locator('#layout-status').filter({hasText:'Layout saved'}).waitFor();
+ pending=saved();await page.locator('#layout-pageBefore').check();await pending;await page.locator('#layout-status').filter({hasText:'Layout saved'}).waitFor();
+ await page.waitForFunction(()=>document.querySelectorAll('#markdown-pages .paper-page').length>=3);
+ await page.locator('#markdown-pages .paper-page[data-page="1"][data-rendered="true"] canvas').waitFor();
+ const editorBox=await page.locator('#preview').boundingBox(),pdfBox=await page.locator('#markdown-pages').boundingBox();
+ assert.ok(pdfBox.x>=editorBox.x+editorBox.width-1);
  await page.screenshot({path:path.join(evidence,'layout-editor.png'),fullPage:true});
  await page.locator('#edit-layout').click();const download=page.waitForEvent('download');await page.locator('#export-button').click();await(await download).saveAs(path.join(evidence,'layout.pdf'));
  const bytes=await readFile(path.join(evidence,'layout.pdf')),pdf=await PDFDocument.load(bytes);assert.ok(pdf.getPageCount()>=3);
@@ -46,11 +50,19 @@ try{
  const jump=page.getByRole('link',{name:'Jump to referenced section'}).first();await jump.waitFor();await jump.click();await page.waitForFunction(()=>document.querySelector('#markdown-pages').scrollTop>500);
  await page.locator('.paper-page').last().locator('canvas').waitFor();await page.screenshot({path:path.join(evidence,'hyperlink-destination.png'),fullPage:true});
  const second=await context.newPage();await second.goto(app.url);await second.waitForFunction(()=>history.state?.toolkitView,null,{timeout:15000});
- const isolated=await second.evaluate(async()=>{const r=await fetch('/api/info',{headers:{'X-Toolkit-View':history.state.toolkitView}});return(await r.json()).state.layout;});assert.equal(isolated,null);await second.close();
+ const isolated=await second.evaluate(async()=>{const r=await fetch('/api/info',{headers:{'X-Toolkit-View':history.state.toolkitView}});return(await r.json()).state.layout;});assert.ok(isolated.blocks[alpha].x>10);await second.close();
  const imageBefore=await page.locator('#preview').evaluate(f=>f.contentDocument.querySelector('img[alt="Chart"]').src);await writeFile(path.join(folder,'drawing.svg'),svg.replace('SVG VECTOR','SVG UPDATED'));
  await page.waitForFunction(previous=>document.querySelector('#preview').contentDocument.querySelector('img[alt="Chart"]')?.src!==previous,imageBefore,{timeout:15000});
  const applied=await page.evaluate(async()=>{const r=await fetch('/api/info',{headers:{'X-Toolkit-View':history.state.toolkitView}});return(await r.json()).state.layout;});assert.ok(applied.blocks[alpha].x>10);
  await page.locator('#page-breaks').click();await page.setViewportSize({width:390,height:844});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);await page.screenshot({path:path.join(evidence,'mobile.png'),fullPage:true});
+ await page.locator('#edit-layout').click();
+ const phoneEditor=await page.locator('#preview').boundingBox(),phonePdf=await page.locator('#markdown-pages').boundingBox();
+ assert.ok(phonePdf.y>=phoneEditor.y+phoneEditor.height-1);
+ await page.locator('#layout-memories').click();
+ await page.getByRole('dialog').getByRole('button',{name:/Delete layout/}).click();
+ await page.getByText('No saved layouts.',{exact:true}).waitFor();
+ await page.getByRole('dialog').getByRole('button',{name:'Close'}).click();
+ await page.waitForFunction(()=>document.querySelectorAll('#markdown-pages .paper-page').length===2);
  assert.equal(await readFile(filename,'utf8'),source);assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
  console.log('PASS layout/SVG/links: pointer move and resize, table size, reorder, manual pages, real PDF layout, heading copy and PDF jumps, SVG updates, tab isolation, unchanged source and mobile. '+evidence);
 }finally{await browser?.close();await app.close();await rm(folder,{recursive:true,force:true});}

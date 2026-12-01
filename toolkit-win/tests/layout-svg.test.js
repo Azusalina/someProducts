@@ -37,7 +37,7 @@ test('layout positions, resizing, reordering and page boundaries apply without r
 
 test('layout API is authenticated, revision-bound, per-view and resets on a saved source change',async t=>{
  const {folder,filename}=await fixture(t);const source='# Document\n\nParagraph';await writeFile(filename,source);
- const app=await createToolkit({port:0,filename,interval:30});t.after(()=>app.close());
+ const app=await createToolkit({port:0,filename,interval:30,layoutDirectory:path.join(folder,"layouts")});t.after(()=>app.close());
  const denied=await fetch(app.url+'api/layout',{method:'POST',body:'{}'});assert.equal(denied.status,403);await denied.text();
  const page=await fetch(app.url);const headers={Cookie:page.headers.get('set-cookie').split(';')[0],'Content-Type':'application/json'};await page.text();
  const first=await(await fetch(app.url+'api/views',{method:'POST',headers,body:'{}'})).json(),second=await(await fetch(app.url+'api/views',{method:'POST',headers,body:'{}'})).json();
@@ -47,5 +47,48 @@ test('layout API is authenticated, revision-bound, per-view and resets on a save
  response=await fetch(app.url+'api/layout',{method:'POST',headers:own,body:JSON.stringify({...payload,revision:'stale'})});assert.equal(response.status,409);await response.text();
  assert.equal(await readFile(filename,'utf8'),source);await writeFile(filename,source+' updated');
  let next;for(let i=0;i<80;i++){next=await(await fetch(app.url+'api/info',{headers:own})).json();if(next.state.source!==source)break;await new Promise(r=>setTimeout(r,25));}
- assert.equal(next.state.layout,null);assert.match(next.state.html,/updated/);assert.deepEqual(await readdir(folder),['notes.md']);
+ assert.equal(next.state.layout,null);assert.match(next.state.html,/updated/);assert.deepEqual((await readdir(folder)).sort(),['layouts','notes.md']);
+});
+
+test('layout memory survives server restarts and deletion removes only the selected revision', async t => {
+  const {folder, filename} = await fixture(t);
+  const settings = {port:0, filename, layoutDirectory:path.join(folder, 'memories')};
+  await writeFile(filename, 'First revision');
+  let app = await createToolkit(settings);
+  t.after(() => app.close());
+  let headers;
+  async function request(route, method = 'GET', value) {
+    const response = await fetch(app.url + 'api/' + route, {method, headers, body:JSON.stringify(value)});
+    assert.equal(response.status, 200);
+    return response.json();
+  }
+  async function openView() {
+    const page = await fetch(app.url);
+    headers = {Cookie:page.headers.get('set-cookie').split(';')[0], 'Content-Type':'application/json'};
+    await page.text();
+    const {viewId, state} = await request('views', 'POST', {});
+    headers['X-Toolkit-View'] = viewId;
+    return state;
+  }
+  async function adjust(state) {
+    return request('layout', 'POST', {revision:state.layoutRevision, order:['block-0'], blocks:{'block-0':{x:7}}});
+  }
+  const first = await adjust(await openView());
+  await app.close();
+  app = await createToolkit(settings);
+  assert.deepEqual((await openView()).layout, first.layout);
+  await writeFile(filename, 'Second revision');
+  const second = await openView();
+  assert.equal(second.layout, null);
+  await adjust(second);
+  assert.equal((await request('layout-memories')).records.length, 2);
+  const deleted = await request('layout-memories', 'DELETE', {revision:second.layoutRevision});
+  assert.equal(deleted.state.layout, null);
+  assert.equal((await openView()).layout, null);
+  const records = (await request('layout-memories')).records;
+  assert.deepEqual(records.map(record => record.revision), [first.layoutRevision]);
+  await writeFile(filename, 'First revision');
+  assert.deepEqual((await openView()).layout, first.layout);
+  await request('layout', 'POST', {revision:first.layoutRevision, reset:true});
+  assert.deepEqual((await request('layout-memories')).records, []);
 });

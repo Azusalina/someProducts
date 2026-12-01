@@ -4,7 +4,7 @@
 
 The first module turns a local `.md` or `.markdown` file into a formatted browser document and a manually downloaded PDF. The app reads the original file; it never edits it. A saved version is checked every 300 ms by default and sent to the browser through an authenticated event stream. Polling the pathname supports ordinary writes and atomic editor saves. Missing files keep the last preview visible with a warning and recover when the same path returns. Opening an invalid new path preserves the current document.
 
-No rendered HTML, Markdown copy, document history, IndexedDB, automatic PDF, or document cache file is written by the document preview. Only navigation visibility/order preferences use localStorage; document data does not. Source text, rendered HTML, embedded images, and export PDF bytes live in process/browser memory. HTTP responses use `Cache-Control: no-store`. Export rereads the original saved file at click time. The browser downloads the resulting PDF only after that explicit action. Chromium uses its normal temporary browser profile during export; this is browser infrastructure, not a saved target document. Operating systems and browsers may retain their own process or download metadata.
+The document preview persists only layout adjustments and their file and revision metadata. Only navigation visibility/order preferences use localStorage; document data does not. Source text, rendered HTML, embedded images, and export PDF bytes live in process/browser memory. HTTP responses use `Cache-Control: no-store`. Export rereads the original saved file at click time. The browser downloads the resulting PDF only after that explicit action. Chromium uses its normal temporary browser profile during export; this is browser infrastructure, not a saved target document. Operating systems and browsers may retain their own process or download metadata.
 
 Each browser page owns an independent document session: file path, watcher, render revisions, current state, event subscribers, and export-in-progress flag. Pages share the loopback server and authentication cookie, but changing a path, losing a file, or rendering Markdown in one page never changes another page's state. Pages watching the same physical file naturally both reflect saved edits to that file. PDF exports run independently across pages and snapshot the respective page's selected file.
 
@@ -1208,7 +1208,7 @@ individual characters. Images and tables expose Resize handles plus width as a
 percentage of their content area and optional height in mm. Image corner resizing
 changes width and normally retains its aspect ratio. Relative offsets do not
 reflow surrounding text; use ordering and Start new page for page membership.
-Source/Zen and paper-page view remain available; editing uses the HTML view and
+Source/Zen and paper-page view remain available; editing shows HTML beside the live PDF and
 Done returns to paper view when that was active before editing.
 
 `src/core/layout.js` assigns renderer-owned content IDs after source sanitization,
@@ -1224,9 +1224,15 @@ Markdown content. A stale update returns 409; a Markdown save resets adjustments
 rather than applying old IDs to unrelated content. Referenced-image changes keep
 layout because the Markdown revision remains the same.
 
-Layout state lives only in the existing in-memory view. Reload/fork can inherit
-that view while it exists, and subsequent edits are isolated. No layout sidecar,
-source edit, disk preview or automatic output file is created. The page-mode
+Each completed edit atomically replaces one JSON record for the exact path and
+source revision. Linux uses `$XDG_DATA_HOME/toolkit/layouts` (default
+`~/.local/share/toolkit/layouts`), and Windows uses `%LOCALAPPDATA%\toolkit\layouts`.
+Records contain the source path, time, block order and adjustments. The Markdown,
+rendered HTML and preview PDF stay out of the records. New views restore the
+latest matching record. Open tabs retain independent working layouts. When two
+tabs edit the same revision, the last completed save is restored on reopening.
+Saved layouts lists all recorded versions and can delete them individually.
+Deleting the displayed version also resets the requesting tab. The page-mode
 cache includes layoutVersion; preview uses the adjusted current snapshot, while
 explicit export rereads saved Markdown and reapplies only a matching layout.
 Pending edits are flushed before export or leaving edit mode. Reset selected

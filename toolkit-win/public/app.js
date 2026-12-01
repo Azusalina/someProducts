@@ -10,8 +10,9 @@ let previousFilename;
 let zenMode = false, focusBeforeZen;
 let texPreviewUrl;
 let layoutEditing = false, layoutReturnPages = false, layoutPending, layoutTimer;
-let layoutSaving = Promise.resolve();
+let layoutSaving = Promise.resolve(), editSequence = 0;
 const layoutEditor = new LayoutEditor($('preview'), value => {
+  ++editSequence;
   layoutPending = value; clearTimeout(layoutTimer);
   $('layout-status').textContent = 'Applying layout…';
   layoutTimer = setTimeout(() => flushLayout().catch(error => { $('layout-status').textContent = error.message; }), 180);
@@ -22,14 +23,22 @@ let pageMode = false, pageKey = '', pageTimer, pageRequest, pageGeneration = 0, 
 async function flushLayout() {
   clearTimeout(layoutTimer);
   if (!layoutPending) return layoutSaving;
-  const value = layoutPending, page = viewId; layoutPending = null;
+  const value = layoutPending, page = viewId, sequence = editSequence; layoutPending = null;
   layoutSaving = layoutSaving.catch(() => {}).then(async () => {
-    const next = await (await api('/api/layout', {method:'POST', body:JSON.stringify(value)})).json();
-    if (page !== viewId || value.revision !== state?.layoutRevision || layoutPending) return;
-    draw(next); $('layout-status').textContent = 'Layout applied to this page.';
+    const body = JSON.stringify(value);
+    const response = await api('/api/layout', {method:'POST', body, keepalive:body.length < 60000});
+    const next = await response.json();
+    if (page !== viewId || value.revision !== state?.layoutRevision || sequence !== editSequence) return;
+    draw(next); $('layout-status').textContent = next.layout ? 'Layout saved.' : 'Saved layout removed.';
+  }).catch(error => {
+    if (sequence === editSequence && page === viewId && value.revision === state?.layoutRevision) layoutPending = value;
+    throw error;
   });
   return layoutSaving;
 }
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && layoutPending) flushLayout().catch(error => { $('layout-status').textContent = error.message; });
+});
 async function finishLayout() {
   await flushLayout(); layoutEditing = false;
   if (layoutReturnPages) pageMode = true;
@@ -42,15 +51,16 @@ async function copyHeading(heading, button) {
 }
 
 function schedulePages() {
-  const enabled = pageMode && state?.module === 'markdown' && !state.error;
+  const enabled = (pageMode || layoutEditing) && state?.module === 'markdown' && !state.error;
   const key = enabled ? JSON.stringify([viewId, state.filename, state.updatedAt, state.layoutVersion, $('paper').value, $('pdf-background').value]) : '';
   if (key === pageKey) return;
   pageKey = key;
   const generation = ++pageGeneration;
   clearTimeout(pageTimer); pageRequest?.abort();
-  if (enabled && pageFilename !== state.filename) { pageScroll = 0; pageFilename = state.filename; }
+  const changedFile = enabled && pageFilename !== state.filename;
+  if (changedFile) { pageScroll = 0; pageFilename = state.filename; }
   else if (pages.items.length) pageScroll = $('markdown-pages').scrollTop;
-  pages.clear().catch(() => {});
+  if (changedFile || !enabled) pages.clear().catch(() => {});
   if (!enabled) {
     if (pageMode) $('pages-status').textContent = state?.error || 'Open a Markdown file to preview pages.';
     return;
@@ -63,13 +73,14 @@ function schedulePages() {
       const response = await api('/api/preview/pdf', {method:'POST', body:JSON.stringify(options), signal:controller.signal});
       const data = await response.arrayBuffer();
       if (generation !== pageGeneration) return;
+      if (!changedFile && pages.items.length) pageScroll = $('markdown-pages').scrollTop;
       const count = await pages.show(data, options);
       if (generation !== pageGeneration) return;
       $('markdown-pages').scrollTop = pageScroll;
       $('pages-status').textContent = `${options.paper} · ${count} page${count === 1 ? '' : 's'}`;
     } catch (error) {
       if (generation !== pageGeneration || controller.signal.aborted) return;
-      $('pages-status').textContent = `${error.message} Turn off Page breaks for continuous preview.`;
+      $('pages-status').textContent = `${error.message} Check the local PDF renderer and try again.`;
     }
   }, 350);
 }
@@ -128,7 +139,9 @@ function updateViews() {
   $('preview').hidden = !state || state.html === undefined || showSource;
   const tex = state?.module === 'tex';
   if (tex || pageMode) $('preview').hidden = true;
-  $('markdown-pages').hidden = !pageMode || tex || !state || state.html === undefined || showSource;
+  const split = layoutEditing && !showSource && !tex && !zenMode;
+  $('preview-area').classList.toggle('layout-split', split);
+  $('markdown-pages').hidden = !(pageMode || split) || tex || !state || state.html === undefined || showSource;
   $('page-breaks').hidden = tex;
   $('edit-layout').hidden = tex;
   $('edit-layout').disabled = !layoutEditing && (!state?.layoutRevision || Boolean(state.error));
@@ -222,11 +235,59 @@ function draw(next) {
   document.title = `${state.title || 'Markdown'} · Local Toolkit`;
   updateViews(); message();
 }
+const memoryDialog = $('layout-memory-dialog');
+async function listMemories() {
+  const {records, directory} = await (await api('/api/layout-memories')).json();
+  $('memory-directory').textContent = directory;
+  $('memory-status').textContent = records.length ? '' : 'No saved layouts.';
+  $('memory-list').replaceChildren();
+  for (const record of records) {
+    const row = document.createElement('li'), details = document.createElement('div');
+    const meta = document.createElement('small');
+    details.textContent = record.filename || 'Unreadable layout';
+    const version = record.revision.slice(0, 10);
+    meta.textContent = [record.revision === state?.layoutRevision ? 'Current document' : '', version,
+      record.updatedAt ? new Date(record.updatedAt).toLocaleString() : ''].filter(Boolean).join(' · ');
+    details.append(meta); row.append(details);
+    if (record.filename && record.filename !== state?.filename) {
+      const open = document.createElement('button');
+      open.textContent = 'Open file';
+      open.onclick = () => { memoryDialog.close(); openFile(record.filename); };
+      row.append(open);
+    }
+    const remove = document.createElement('button');
+    remove.textContent = 'Delete';
+    remove.setAttribute('aria-label', 'Delete layout ' + version);
+    remove.onclick = async () => {
+      remove.disabled = true;
+      try {
+        const result = await (await api('/api/layout-memories', {method:'DELETE', body:JSON.stringify({revision:record.revision})})).json();
+        if (state?.layoutRevision === record.revision && result.state?.layoutRevision === record.revision) {
+          ++editSequence;
+          clearTimeout(layoutTimer); layoutPending = null; layoutSaving = Promise.resolve();
+          draw(result.state);
+          $('layout-status').textContent = 'Saved layout removed.';
+        }
+        await listMemories();
+      } catch (error) { $('memory-status').textContent = error.message; remove.disabled = false; }
+    };
+    row.append(remove); $('memory-list').append(row);
+  }
+}
+$('layout-memories').addEventListener('click', async () => {
+  memoryDialog.showModal();
+  $('memory-list').replaceChildren();
+  $('memory-status').textContent = 'Loading…';
+  try { await flushLayout().catch(error => { $('layout-status').textContent = error.message; }); await listMemories(); }
+  catch (error) { $('memory-status').textContent = error.message; }
+});
+
 async function openFile(path) {
   if (opening) return;
   opening = true; actionError = ''; message();
   $('open-button').disabled = true;
   try {
+    await flushLayout();
     draw(await (await api('/api/open', { method: 'POST', body: JSON.stringify({ path }) })).json());
   } catch (error) { actionError = error.message; message(); }
   finally { opening = false; $('open-button').disabled = false; }

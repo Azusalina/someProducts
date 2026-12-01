@@ -1,3 +1,4 @@
+import {LayoutMemories} from './core/layout-memories.js';
 import {applyLayout, normalizeLayout} from './core/layout.js';
 import { OfficeConverter } from './office/service.js';
 import { MediaJobs } from './media/jobs.js';
@@ -22,10 +23,11 @@ import { readSource, documentStyle } from './core/files.js';
 import { exportPdf } from './core/pdf.js';
 import { scanMedia, withMediaWork, downloadMedia, convertMedia, sendMedia, mediaFormat, abortMedia } from './media/service.js';
 
-export async function createToolkit({ port = 4177, filename, interval = 300, baseDir = process.cwd(), scribdOptions, mediaOptions, officeOptions } = {}) {
+export async function createToolkit({ port = 4177, filename, interval = 300, baseDir = process.cwd(), scribdOptions, mediaOptions, officeOptions, layoutDirectory } = {}) {
   const scribd = new ScribdJobs(scribdOptions);
   const mediaJobs = new MediaJobs(mediaOptions);
   const office = new OfficeConverter(officeOptions);
+  const memories = new LayoutMemories(layoutDirectory);
   const registry = new ModuleRegistry();
   const token = randomBytes(24).toString('hex');
   const style = await documentStyle();
@@ -51,7 +53,7 @@ export async function createToolkit({ port = 4177, filename, interval = 300, bas
   }
   const details = (view, viewId) => ({ modules: registry.list(), baseDir, interval, state: view?.state ?? null, viewId, examplePath: fileURLToPath(new URL('../examples/welcome.md', import.meta.url)) });
   // Retain disconnected views briefly for reload/duplicate, then release memory
-  // and watchers. No page IDs, paths or document data are written to disk.
+  // and watchers. Saved layout records are independent of these views.
   function scheduleExpiry(viewId, view) {
     clearTimeout(view.expiry);
     view.expiry = setTimeout(() => {
@@ -100,7 +102,7 @@ export async function createToolkit({ port = 4177, filename, interval = 300, bas
       if (req.method === 'POST' && url.pathname === '/api/views') {
         const options = await body(req);
         const previous = typeof options.previousView === 'string' ? views.get(options.previousView) : null;
-        const view = new DocumentSession({ registry, baseDir, interval, state: previous?.state ?? null });
+        const view = new DocumentSession({ memories, registry, baseDir, interval, state: previous?.state ?? null });
         const viewId = randomBytes(24).toString('hex');
         try {
           if (options.path) await view.openFile(options.path);
@@ -217,11 +219,22 @@ export async function createToolkit({ port = 4177, filename, interval = 300, bas
           return json(res,data);
         } finally {await rm(work,{recursive:true,force:true});}
       }
+      if (url.pathname === '/api/layout-memories' && req.method === 'GET') {
+        return json(res, {directory:memories.directory, records:await memories.list()});
+      }
+      if (url.pathname === '/api/layout-memories' && req.method === 'DELETE') {
+        const {revision} = await body(req);
+        await memories.save(revision, null, null);
+        if (view.state?.layoutRevision === revision) view.setLayout(null);
+        return json(res, {state:view.state});
+      }
       if (req.method === 'POST' && url.pathname === '/api/layout') {
         if (!view.state?.layoutRevision || view.state.error || !view.baseHtml) throw new Error('Open a valid Markdown file to edit its layout.');
-        const layout = normalizeLayout(await body(req, 512 * 1024), view.state);
-        view.layout = layout;
-        view.state = {...view.state, html:applyLayout(view.baseHtml, layout), layout, layoutVersion:++view.layoutVersion};
+        const input = await body(req, 512 * 1024);
+        const layout = normalizeLayout(input, view.state);
+        await memories.save(input.revision, view.state.filename, layout);
+        if (view.state?.layoutRevision !== input.revision) throw Object.assign(new Error('The document changed while saving.'), {status:409});
+        view.setLayout(layout);
         return json(res, view.state);
       }
       if (req.method === 'POST' && url.pathname === '/api/preview/pdf') {
