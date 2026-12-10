@@ -1,6 +1,6 @@
 import {annotateLayout} from '../../core/layout.js';
 import {svgImage} from '../../core/svg.js';
-import {resolveHeadingLinks} from '../../core/heading-links.js';
+import {spacedHeadingLink, resolveHeadingLinks} from '../../core/heading-links.js';
 import MarkdownIt from 'markdown-it';
 import {tex} from '@mdit/plugin-tex';
 import {renderMath, restoreMath} from './math.js';
@@ -16,6 +16,7 @@ const md = new MarkdownIt({
       ? hljs.highlight(code, { language, ignoreIllegals: true }).value : '';
   }
 }).use(taskLists).use(tex, {delimiters:'all', mathFence:true, render:renderMath});
+md.inline.ruler.after('link', 'spaced_heading_link', spacedHeadingLink);
 md.block.ruler.before('html_block', 'page_break', (state, start, end, silent) => {
   const line = state.src.slice(state.bMarks[start] + state.tShift[start], state.eMarks[start]).trim();
   if (!/^(?:<!--\s*(?:pagebreak|page-break|newpage)\s*-->|\\newpage)$/i.test(line)) return false;

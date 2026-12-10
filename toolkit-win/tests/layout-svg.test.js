@@ -92,3 +92,20 @@ test('layout memory survives server restarts and deletion removes only the selec
   await request('layout', 'POST', {revision:first.layoutRevision, reset:true});
   assert.deepEqual((await request('layout-memories')).records, []);
 });
+
+test('inline heading links accept spaces and keep standard Markdown link semantics', async t => {
+  const {filename} = await fixture(t);
+  const source = [
+    '[**content**](#title link)', '[more](#下一 節(二))', '[encoded](#title%20link)',
+    '[tip](#title-link "Original tooltip")', '[web](https://example.org/)',
+    '`[literal](#title link)`', '[unfinished](#title link', '## Title Link', '## 下一 節(二)'
+  ].join('\n\n');
+  const {html} = await markdownModule.render(source, {filename});
+  const links = findAll(node => node.name === 'a', parseDocument(html).children);
+  assert.deepEqual(links.map(node => decodeURIComponent(node.attribs.href)), [
+    '#title-link', '#下一-節-二', '#title-link', '#title-link', 'https://example.org/'
+  ]);
+  assert.equal(links[0].children[0].name, 'strong');
+  assert.equal(links[3].attribs.title, 'Original tooltip');
+  assert.match(html, /<code>\[literal\]\(#title link\)<\/code>/);
+});

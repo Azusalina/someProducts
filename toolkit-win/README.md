@@ -192,7 +192,8 @@ To put a persistent page boundary in your Markdown, place `<!-- pagebreak -->`
 `svg` block. SVG should be self-contained: embed images/fonts instead of linking
 external resources. See [examples/layout.md](examples/layout.md).
 
-Use `[Jump to subtitle](#subtitle)` for a heading reference. Each outline entry's
+Use `[content](#Title Link)` to jump to `## Title Link` in the exported PDF.
+The generated anchor `[content](#title-link)` also works. Each outline entry's
 **Copy link** button copies its exact Markdown link, including duplicate/CJK
 heading IDs. Links work in the continuous preview, paginated preview and the
 exported PDF. `#Subtitle` also resolves a matching heading label.

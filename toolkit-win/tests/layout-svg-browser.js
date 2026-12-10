@@ -6,7 +6,7 @@ const folder=await mkdtemp(path.join(tmpdir(),'toolkit-layout-browser-')),filena
 const evidence=path.join(tmpdir(),'toolkit-validation','layout-svg',process.argv.includes('--firefox')?'firefox':'chromium');await mkdir(evidence,{recursive:true});
 const svg='<svg width="240" height="80" viewBox="0 0 240 80"><defs><linearGradient id="g"><stop stop-color="#063b6f"/><stop offset="1" stop-color="#526475"/></linearGradient></defs><rect width="240" height="80" fill="url(#g)"/><text x="15" y="45" fill="white" font-size="22">SVG VECTOR</text></svg>';
 const hostile='<svg width="40" height="30" xmlns="http://www.w3.org/2000/svg" onload="window.HACKED=true"><script>fetch("https://example.com/script")</script><image href="https://example.com/pixel.png"/><rect width="40" height="30" fill="#888"/></svg>';
-const source='# Layout\n\n[Jump to subtitle](#Subtitle)\n\nPARA-A\n\nPARA-B\n\n![Chart](drawing.svg)\n\n| A | B |\n|---|---|\n| One | Two |\n| Three | Four |\n\n~~~svg\n'+svg+'\n~~~\n\n'+svg+'\n\n'+hostile+'\n\n<div style="height:300px"></div>\n\n<!-- pagebreak -->\n\n## Subtitle\n\nDESTINATION-END\n';
+const source='# Layout\n\n[Jump to subtitle](#Title Link 中文)\n\nPARA-A\n\nPARA-B\n\n![Chart](drawing.svg)\n\n| A | B |\n|---|---|\n| One | Two |\n| Three | Four |\n\n~~~svg\n'+svg+'\n~~~\n\n'+svg+'\n\n'+hostile+'\n\n<div style="height:300px"></div>\n\n<!-- pagebreak -->\n\n## Title Link 中文\n\nDESTINATION-END\n';
 await writeFile(filename,source);await writeFile(path.join(folder,'drawing.svg'),svg);
 const app=await createToolkit({port:0,filename,interval:100,layoutDirectory:path.join(folder,"layouts")});let browser;
 try{
@@ -18,7 +18,7 @@ try{
  await page.waitForFunction(()=>[...document.querySelector('#preview').contentDocument.querySelectorAll('img')].every(i=>i.naturalWidth>0));
  assert.equal(await frame.locator('img').count(),4);assert.equal(await frame.locator('svg,script,iframe').count(),0);
  assert.equal(await frame.locator('body').evaluate(()=>window.HACKED),undefined);
- await page.getByRole('button',{name:'Copy link to Subtitle',exact:true}).click();assert.equal(await page.evaluate(()=>window.__copied),'[Subtitle](#subtitle)');
+ await page.getByRole('button',{name:'Copy link to Title Link 中文',exact:true}).click();assert.equal(await page.evaluate(()=>window.__copied),'[Title Link 中文](#title-link-%E4%B8%AD%E6%96%87)');
  await frame.getByRole('link',{name:'Jump to subtitle'}).click();await page.waitForFunction(()=>document.querySelector('#preview').contentWindow.scrollY>0);
  await page.locator('#edit-layout').click();await frame.getByText('PARA-A',{exact:true}).click();await frame.getByRole('button',{name:'Drag selected content'}).waitFor();
  const saved=()=>page.waitForResponse(r=>r.url().endsWith('/api/layout')&&r.status()===200);
@@ -43,6 +43,20 @@ try{
  await page.screenshot({path:path.join(evidence,'layout-editor.png'),fullPage:true});
  await page.locator('#edit-layout').click();const download=page.waitForEvent('download');await page.locator('#export-button').click();await(await download).saveAs(path.join(evidence,'layout.pdf'));
  const bytes=await readFile(path.join(evidence,'layout.pdf')),pdf=await PDFDocument.load(bytes);assert.ok(pdf.getPageCount()>=3);
+ // Inspect the downloaded bytes. An internal PDF destination must resolve to the heading's page.
+ await page.evaluate(async bytes => {
+   const lib = await import('/lib/pdfjs/pdf.mjs');
+   lib.GlobalWorkerOptions.workerSrc = '/lib/pdfjs/pdf.worker.mjs';
+   const task = lib.getDocument({data:new Uint8Array(bytes), isEvalSupported:false});
+   try {
+     const doc = await task.promise;
+     const links = (await (await doc.getPage(1)).getAnnotations()).filter(a => a.subtype === 'Link');
+     if (links.length !== 1 || !links[0].dest || links[0].url) throw Error('Missing internal PDF link');
+     const target = typeof links[0].dest === 'string' ? await doc.getDestination(links[0].dest) : links[0].dest;
+     const index = typeof target?.[0] === 'number' ? target[0] : await doc.getPageIndex(target[0]);
+     if (index !== doc.numPages - 1) throw Error('PDF link points to the wrong page');
+   } finally { await task.destroy(); }
+ }, [...bytes]);
  const pdfText=await page.evaluate(async bytes=>{const lib=await import('/lib/pdfjs/pdf.mjs');lib.GlobalWorkerOptions.workerSrc='/lib/pdfjs/pdf.worker.mjs';const task=lib.getDocument({data:new Uint8Array(bytes),isEvalSupported:false,useSystemFonts:false,standardFontDataUrl:'/lib/pdfjs/standard_fonts/'}),doc=await task.promise,result=[];for(let n=1;n<=doc.numPages;n++){const p=await doc.getPage(n);result.push((await p.getTextContent()).items.map(i=>i.str||'').join(' '));}await task.destroy();return result;},[...bytes]);
  assert.match(pdfText[0],/PARA-A/);assert.doesNotMatch(pdfText[0],/PARA-B/);assert.match(pdfText[1],/PARA-B/);assert.match(pdfText.at(-1),/DESTINATION-END/);assert.doesNotMatch(pdfText.join(' '),/Drag selected|Resize selected|Edit layout/);
  const generated=page.waitForResponse(r=>r.url().endsWith('/api/preview/pdf')&&r.status()===200);await page.locator('#page-breaks').click();await generated;
